@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jobs | CareerMate</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        Career<span>Mate</span>
+    </div>
+
+    <div class="sidebar-user">
+
+        <div class="user-avatar">
+            👤
+        </div>
+
+        <div>
+            <strong id="sidebarUserName">User</strong>
+            <small>Career Explorer</small>
+        </div>
+
+    </div>
+
+    <div class="sidebar-title">
+        MAIN MENU
+    </div>
+
+    <a href="home.html" class="sidebar-link">
+        🏠 <span>Home</span>
+    </a>
+
+    <a href="dashboard.html" class="sidebar-link">
+        📊 <span>Dashboard</span>
+    </a>
+
+
+    <div class="sidebar-title">
+        RESUME
+    </div>
+
+    <a href="resume-upload.html" class="sidebar-link">
+        📤 <span>Upload Resume</span>
+    </a>
+
+    <a
+        href="https://atsresumebuilder.in/public/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="sidebar-link"
+    >
+        ✨ <span>Create Resume</span>
+    </a>
+
+    <a href="resume-upload.html" class="sidebar-link">
+        📊 <span>Analyze Resume</span>
+    </a>
+
+
+    <div class="sidebar-title">
+        CAREER
+    </div>
+
+    <a href="jobs.html" class="sidebar-link active">
+        💼 <span>Jobs</span>
+    </a>
+
+    <a href="internships.html" class="sidebar-link">
+        🎓 <span>Internships</span>
+    </a>
+
+    <a href="career-mentor.html" class="sidebar-link">
+        🤖 <span>AI Career Mentor</span>
+    </a>
+
+    <a href="profile.html" class="sidebar-link">
+        👤 <span>My Profile</span>
+    </a>
+
+
+    <div class="sidebar-bottom">
+
+        <button
+            class="logout-sidebar"
+            onclick="logout()"
+        >
+            🚪 <span>Logout</span>
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="dashboard-main">
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <p class="dashboard-small">
+                CareerMate
+            </p>
+
+            <h1>
+                💼 Find Your Next Job
+            </h1>
+
+        </div>
+
+        <div class="header-user">
+
+            <div class="header-avatar">
+                👤
+            </div>
+
+            <div>
+
+                <strong id="navUserName">
+                    User
+                </strong>
+
+                <small>
+                    Student
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SEARCH -->
+
+    <section class="jobs-search-card">
+
+        <div class="jobs-search-box">
+
+            <input
+                type="text"
+                id="jobSearch"
+                placeholder="Search by role, company or skill..."
+                oninput="filterJobs()"
+            >
+
+            <select
+                id="jobLocation"
+                onchange="filterJobs()"
+            >
+
+                <option value="">
+                    All Locations
+                </option>
+
+                <option value="Bengaluru">
+                    Bengaluru
+                </option>
+
+                <option value="Gurgaon">
+                    Gurgaon
+                </option>
+
+                <option value="Noida">
+                    Noida
+                </option>
+
+                <option value="Delhi">
+                    Delhi
+                </option>
+
+                <option value="Hyderabad">
+                    Hyderabad
+                </option>
+
+                <option value="Pune">
+                    Pune
+                </option>
+
+                <option value="Mumbai">
+                    Mumbai
+                </option>
+
+                <option value="Remote">
+                    Remote
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+
+    <!-- JOB COUNT -->
+
+    <div class="jobs-heading">
+
+        <div>
+
+            <h2>
+                Latest Jobs
+            </h2>
+
+            <p id="jobsResultText">
+                Loading jobs...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JOBS -->
+
+    <section
+        class="dashboard-opportunity-grid"
+        id="allJobsContainer"
+    >
+
+        <div class="loading-card">
+            Loading jobs...
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

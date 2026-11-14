@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerMate | AI Resume Analyzer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Arial, sans-serif;
+      background: #f4f7fb; color: #1f2937;
+      min-height: 100vh; padding: 24px;
+    }
+    .container { max-width: 850px; margin: 30px auto; }
+    a { color: #4058e8; text-decoration: none; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0;
+      border-radius: 16px; padding: 25px; margin-top: 22px;
+      box-shadow: 0 12px 32px rgba(30, 43, 76, 0.09);
+    }
+    h1 { font-size: 32px; margin-bottom: 10px; }
+    .muted { color: #667085; line-height: 1.6; }
+    label { display: block; margin: 20px 0 8px; font-weight: bold; }
+    input, textarea {
+      width: 100%; padding: 13px; border-radius: 9px;
+      border: 1px solid #d1d5db; background: #fff;
+      color: #1f2937; font: inherit;
+    }
+    textarea { min-height: 150px; resize: vertical; }
+    input[type=file] { padding: 12px; }
+    button {
+      margin-top: 20px; padding: 13px 20px; width: 100%;
+      border: 0; border-radius: 9px; background: #818cf8;
+      color: #10152a; font-weight: bold; font-size: 16px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .notice { margin-top: 16px; white-space: pre-wrap; }
+    .score { font-size: 44px; font-weight: bold; color: #4058e8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: #f7f8ff; color: #344054; border: 1px solid #e3e7ff; border-radius: 20px;
+      padding: 7px 11px; font-size: 13px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.07);
+    }
+    .error { color: #b42318; }
+    .success { color: #07875f; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a href="dashboard.html">← Back to Dashboard</a>
+
+    <h1>AI Resume Analyzer</h1>
+    <p class="muted">
+      Upload your PDF resume and compare your skills with a target job.
+      Get an estimated keyword-match score and improvement suggestions. Detected skills
+      can personalize job matches; the PDF itself is not saved by this page.
+    </p>
+
+    <section class="card">
+      <form id="resumeForm">
+        <label for="resume">Upload resume (PDF only)</label>
+        <input id="resume" type="file" accept=".pdf,application/pdf" required>
+        <p class="muted">Maximum file size: 5 MB.</p>
+        <p id="savedResumeSkills" class="muted" role="status"></p>
+
+        <label for="jobDescription">Target job description</label>
+        <textarea id="jobDescription"
+          placeholder="Paste the job description here to get a more relevant match score..."></textarea>
+
+        <button id="analyzeButton" type="submit">Analyze My Resume</button>
+        <p id="status" class="notice" role="status"></p>
+      </form>
+    </section>
+
+    <section id="results" class="card" hidden aria-live="polite">
+      <h2>Analysis Results</h2>
+      <p class="muted">Estimated keyword match — not an official ATS score.</p>
+      <div id="score" class="score">0%</div>
+
+      <h3>Detected Skills</h3>
+      <div id="skills" class="tags"></div>
+
+      <h3>Matched Keywords</h3>
+      <div id="matched" class="tags"></div>
+
+      <h3>Missing Keywords</h3>
+      <div id="missing" class="tags"></div>
+
+      <h3>Suggestions</h3>
+      <ul id="suggestions"></ul>
+    </section>
+  </main>
+
+  <script>
+    const API_HOST = window.location.hostname || "127.0.0.1";
+    const API_URL = `http://${API_HOST}:8000`;
+    const form = document.getElementById("resumeForm");
+    const button = document.getElementById("analyzeButton");
+    const statusBox = document.getElementById("status");
+    const results = document.getElementById("results");
+    const savedResumeSkills = document.getElementById("savedResumeSkills");
+
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem("careermate_resume_skills") || "null"
+      );
+      const currentUserId = JSON.parse(localStorage.getItem("user") || "null")?.id || "";
+      if (saved?.owner_id && saved.owner_id !== currentUserId) {
+        savedResumeSkills.textContent =
+          "Saved resume skills belong to a different account and are not used here.";
+      } else if (saved && Array.isArray(saved.skills) && saved.skills.length) {
+        savedResumeSkills.textContent =
+          `Saved for personalized matching: ${saved.skills.join(", ")}. Upload a new resume to update.`;
+      }
+    } catch (error) {
+      console.error("Could not read saved resume skill analysis:", error);
+    }
+
+    function addTags(elementId, values) {
+      const element = document.getElementById(elementId);
+      element.replaceChildren();
+
+      if (!values || !values.length) {
+        element.textContent = "None identified";
+        return;
+      }
+
+      values.forEach(value => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = value;
+        element.appendChild(tag);
+      });
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const file = document.getElementById("resume").files[0];
+      const jobDescription =
+        document.getElementById("jobDescription").value.trim();
+      const token = localStorage.getItem("access_token");
+
+      statusBox.className = "notice";
+      results.hidden = true;
+
+      if (!token) {
+        statusBox.textContent =
+          "Please log in to CareerMate before analyzing your resume.";
+        statusBox.classList.add("error");
+        return;
+      }
+
+      if (!file || !file.name.toLowerCase().endsWith(".pdf")) {
+        statusBox.textContent = "Please select a PDF resume.";
+        statusBox.classList.add("error");
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        statusBox.textContent = "File exceeds the 5 MB limit.";
+        statusBox.classList.add("error");
+        return;
+      }
+
+      const data = new FormData();
+      data.append("file", file);
+      data.append("job_description", jobDescription);
+
+      button.disabled = true;
+      button.textContent = "Analyzing...";
+      statusBox.textContent = "Uploading and analyzing your resume...";
+
+      try {
+        const response = await fetch(`${API_URL}/resume/analyze`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+          body: data
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.detail || "Resume analysis failed.");
+        }
+
+        document.getElementById("score").textContent =
+          `${result.ats_score}%`;
+
+        addTags("skills", result.detected_skills);
+        addTags("matched", result.matched_keywords);
+        addTags("missing", result.missing_keywords);
+
+        try {
+          const skills = result.detected_skills || [];
+          let ownerId = "";
+          try {
+            ownerId = JSON.parse(localStorage.getItem("user") || "null")?.id || "";
+          } catch (storageError) {
+            console.error("Could not read the logged-in user for resume matching:", storageError);
+          }
+          localStorage.setItem("careermate_resume_skills", JSON.stringify({
+            skills,
+            filename: file.name,
+            updated_at: new Date().toISOString(),
+            owner_id: ownerId
+          }));
+          savedResumeSkills.textContent = skills.length
+            ? `Saved for personalized matching: ${skills.join(", ")}. Only detected skills are saved; the PDF is not stored.`
+            : "No known skills were detected. Add skills to your profile or try a text-based PDF.";
+        } catch (storageError) {
+          console.error("Could not save resume skills for matching:", storageError);
+          savedResumeSkills.textContent =
+            "Resume analysis finished, but browser storage is unavailable. Your detected skills will not carry over to job matches.";
+        }
+
+        const list = document.getElementById("suggestions");
+        list.replaceChildren();
+
+        (result.suggestions || []).forEach(item => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          list.appendChild(li);
+        });
+
+        results.hidden = false;
+        statusBox.textContent = "Resume analysis completed successfully.";
+        statusBox.classList.add("success");
+      } catch (error) {
+        statusBox.textContent = error.message ||
+          "Could not connect to the CareerMate backend.";
+        statusBox.classList.add("error");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Analyze My Resume";
+      }
+    });
+  </script>
+</body>
+</html>

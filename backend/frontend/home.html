@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Home | CareerMate</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body class="home-page">
+
+
+    <!-- ==========================================
+         NAVBAR
+    =========================================== -->
+
+    <nav class="home-navbar">
+
+        <div class="home-logo">
+            Career<span>Mate</span>
+        </div>
+
+
+        <div class="home-nav-links">
+
+            <a
+                href="home.html"
+                class="active"
+            >
+                Home
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="jobs.html">
+                Jobs
+            </a>
+
+            <a href="internships.html">
+                Internships
+            </a>
+
+            <a href="resume-upload.html">
+                Resume
+            </a>
+
+            <a href="learning-roadmap.html">
+                Learning
+            </a>
+
+        </div>
+
+
+        <div class="home-user home-guest-actions" id="homeGuestActions">
+            <a href="login.html">Login</a>
+            <a class="home-signup-link" href="register.html">Create Account</a>
+        </div>
+
+        <div class="home-user home-account-actions" id="homeAccountActions" hidden>
+            <span id="homeUserName"></span>
+            <a href="dashboard.html">Dashboard</a>
+
+            <button onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- ==========================================
+         HERO
+    =========================================== -->
+
+    <section class="home-hero">
+
+        <div class="hero-content home-hero-layout">
+            <div class="home-hero-copy">
+                <span class="hero-badge">
+                    <span aria-hidden="true">✦</span> YOUR AI CAREER COMPANION
+                </span>
+
+                <h1>
+                    Your next career move
+                    <span>starts here.</span>
+                </h1>
+
+                <p>
+                    Bring your profile, resume, opportunities, and learning plan together
+                    in one workspace built to help you move forward.
+                </p>
+
+                <div class="home-hero-actions">
+                    <a class="home-primary-link" id="homeStartLink" href="register.html">Create your free account <span aria-hidden="true">→</span></a>
+                    <a class="home-secondary-link" href="#careerWorkflow">Explore the workflow</a>
+                </div>
+
+                <div class="home-hero-highlights" aria-label="CareerMate features">
+                    <span><span aria-hidden="true">✓</span> Resume insights</span>
+                    <span><span aria-hidden="true">✓</span> Jobs &amp; internships</span>
+                    <span><span aria-hidden="true">✓</span> Guided learning</span>
+                </div>
+            </div>
+
+            <aside class="home-preview-card" aria-label="Preview of your CareerMate workspace">
+                <div class="home-preview-top">
+                    <div>
+                        <span class="home-preview-overline">YOUR CAREER WORKSPACE</span>
+                        <strong>A little progress, every day</strong>
+                    </div>
+                    <span class="home-preview-sparkle" aria-hidden="true">✦</span>
+                </div>
+
+                <div class="home-preview-profile">
+                    <span class="home-preview-avatar" aria-hidden="true">👤</span>
+                    <span><strong>Your goals</strong><small>Start with your profile</small></span>
+                    <span class="home-preview-status">YOUR PACE</span>
+                </div>
+
+                <div class="home-preview-list">
+                    <div class="home-preview-item">
+                        <span class="home-preview-icon home-preview-icon-purple" aria-hidden="true">⌕</span>
+                        <span><strong>Find opportunities</strong><small>Explore jobs and internships</small></span>
+                        <span class="home-preview-arrow" aria-hidden="true">→</span>
+                    </div>
+                    <div class="home-preview-item">
+                        <span class="home-preview-icon home-preview-icon-blue" aria-hidden="true">▤</span>
+                        <span><strong>Strengthen your resume</strong><small>Get useful skill insights</small></span>
+                        <span class="home-preview-arrow" aria-hidden="true">→</span>
+                    </div>
+                    <div class="home-preview-item">
+                        <span class="home-preview-icon home-preview-icon-green" aria-hidden="true">↗</span>
+                        <span><strong>Plan your next step</strong><small>Learn and prepare with guidance</small></span>
+                        <span class="home-preview-arrow" aria-hidden="true">→</span>
+                    </div>
+                </div>
+
+                <p class="home-preview-note">A simple space to explore what comes next.</p>
+            </aside>
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         MAIN
+    =========================================== -->
+
+    <main class="home-container">
+
+        <section class="home-workflow-section" id="careerWorkflow" aria-labelledby="careerWorkflowTitle">
+            <div class="home-feature-heading">
+                <p>YOUR CAREER JOURNEY</p>
+                <h2 id="careerWorkflowTitle">A clear path from goals to opportunities</h2>
+                <span>Preview the full workflow, then create an account or log in to get started.</span>
+            </div>
+
+            <ol class="home-workflow-grid">
+                <li class="home-workflow-step">
+                    <span class="home-workflow-number">01</span>
+                    <strong>Create your career profile</strong>
+                    <p>Add your education, skills, graduation year, and career goal.</p>
+                </li>
+                <li class="home-workflow-step">
+                    <span class="home-workflow-number">02</span>
+                    <strong>Upload and review your resume</strong>
+                    <p>See detected skills and practical suggestions for your resume.</p>
+                </li>
+                <li class="home-workflow-step">
+                    <span class="home-workflow-number">03</span>
+                    <strong>Explore jobs and internships</strong>
+                    <p>Browse opportunities and compare them with your skills and goals.</p>
+                </li>
+                <li class="home-workflow-step">
+                    <span class="home-workflow-number">04</span>
+                    <strong>Build skills and prepare</strong>
+                    <p>Follow learning resources and get guidance from the AI career mentor.</p>
+                </li>
+            </ol>
+
+            <div class="home-workflow-cta">
+                <span>Ready to begin your journey?</span>
+                <a class="home-primary-link" href="register.html">Create Account <span aria-hidden="true">→</span></a>
+                <a class="home-workflow-login" href="login.html">Already registered? Log in</a>
+            </div>
+        </section>
+
+        <section class="home-feature-section" aria-labelledby="homeFeaturesTitle">
+            <div class="home-feature-heading">
+                <p>YOUR CAREER TOOLKIT</p>
+                <h2 id="homeFeaturesTitle">Everything you need, one click away</h2>
+                <span>Explore a feature here, or open your dashboard to see your full career workspace.</span>
+            </div>
+
+            <div class="home-feature-grid">
+                <a class="home-feature-card" href="dashboard.html">
+                    <span aria-hidden="true">📊</span>
+                    <strong>Dashboard</strong>
+                    <p>Your career overview, recommendations, and quick actions.</p>
+                    <span class="home-feature-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="home-feature-card" href="jobs.html">
+                    <span aria-hidden="true">💼</span>
+                    <strong>Find Jobs</strong>
+                    <p>Browse jobs and filter by location and graduation year.</p>
+                    <span class="home-feature-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="home-feature-card" href="internships.html">
+                    <span aria-hidden="true">🎓</span>
+                    <strong>Internships</strong>
+                    <p>Explore internships matched to your skills and goals.</p>
+                    <span class="home-feature-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="home-feature-card" href="resume-upload.html">
+                    <span aria-hidden="true">📄</span>
+                    <strong>Resume Analyzer</strong>
+                    <p>Review your resume skills and discover areas to improve.</p>
+                    <span class="home-feature-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="home-feature-card" href="learning-roadmap.html">
+                    <span aria-hidden="true">📚</span>
+                    <strong>Learning Roadmap</strong>
+                    <p>Practice programming, databases, and interview skills.</p>
+                    <span class="home-feature-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="home-feature-card" href="career-mentor.html">
+                    <span aria-hidden="true">🤖</span>
+                    <strong>AI Career Mentor</strong>
+                    <p>Get guidance for studies, projects, careers, and interviews.</p>
+                    <span class="home-feature-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="home-feature-card" href="profile.html">
+                    <span aria-hidden="true">👤</span>
+                    <strong>Career Profile</strong>
+                    <p>Add your education, skills, and graduation year.</p>
+                    <span class="home-feature-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         CHATBOT
+    =========================================== -->
+
+    <section class="ai-chatbot" id="aiChatbot" aria-label="CareerMate AI Mentor" hidden>
+        <div class="mini-chat-header">
+            <div>
+                <strong>CareerMate AI Mentor</strong>
+                <span>Career guidance, whenever you need it</span>
+            </div>
+            <button type="button" class="mini-chat-close" onclick="toggleChat()" aria-label="Close chat">×</button>
+        </div>
+        <div class="mini-chat-body" id="chatBody" aria-live="polite">
+            <div class="ai-message">Hi! I can help with career choices, learning roadmaps, projects, internships, resumes, and placement preparation. What are you working toward?</div>
+        </div>
+        <div class="mini-chat-suggestions" aria-label="Suggested questions">
+            <button type="button" onclick="askMentor('What should I learn right now?')">What should I learn?</button>
+            <button type="button" onclick="askMentor('Give me a 4-year college career roadmap.')">4-year roadmap</button>
+            <button type="button" onclick="askMentor('What skills should I learn for internships?')">Internship skills</button>
+            <button type="button" onclick="askMentor('How should I prepare for software developer placements?')">Placement prep</button>
+        </div>
+        <label class="mini-chat-language">
+            <span>Answer language</span>
+            <select id="miniMentorLanguage" aria-label="AI Mentor response language">
+                <option value="auto">Auto (match my message)</option>
+                <option value="hindi">Hindi</option>
+                <option value="english">English</option>
+                <option value="hinglish">Hinglish</option>
+                <option value="bilingual">Hindi + English</option>
+            </select>
+        </label>
+        <form class="chat-input" id="miniChatForm">
+            <input id="chatInput" type="text" maxlength="4000" placeholder="Ask anything — career, coding, studies..." autocomplete="off" aria-label="Message the AI career mentor">
+            <button id="miniChatSend" type="submit" aria-label="Send message">➤</button>
+        </form>
+    </section>
+
+    <button
+        class="home-ai-button"
+        id="chatToggle"
+        type="button"
+        onclick="toggleChat()"
+        aria-label="Open AI career mentor"
+        aria-expanded="false"
+        aria-controls="aiChatbot"
+    >
+        🤖
+    </button>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

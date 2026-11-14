@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard | CareerMate</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+<!-- ==========================================
+     SIDEBAR
+========================================== -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        Career<span>Mate</span>
+    </div>
+
+
+    <div class="sidebar-user">
+
+        <div class="user-avatar">
+            👤
+        </div>
+
+        <div>
+
+            <strong id="sidebarUserName">
+                User
+            </strong>
+
+            <small>
+                Career Explorer
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MENU -->
+
+    <div class="sidebar-title">
+        MAIN MENU
+    </div>
+
+
+    <a
+        href="home.html"
+        class="sidebar-link"
+    >
+        🏠
+        <span>Home</span>
+    </a>
+
+
+    <a
+        href="dashboard.html"
+        class="sidebar-link active"
+    >
+        📊
+        <span>Dashboard</span>
+    </a>
+
+
+    <!-- RESUME -->
+
+    <div class="sidebar-title">
+        RESUME
+    </div>
+
+
+    <a
+        href="resume-upload.html"
+        class="sidebar-link"
+    >
+        📤
+        <span>Upload Resume</span>
+    </a>
+
+
+    <a
+        href="https://atsresumebuilder.in/public/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="sidebar-link"
+    >
+        ✨
+        <span>Create Resume</span>
+    </a>
+
+
+    <a
+        href="resume-upload.html"
+        class="sidebar-link"
+    >
+        📊
+        <span>Analyze Resume</span>
+    </a>
+
+
+    <!-- CAREER -->
+
+    <div class="sidebar-title">
+        CAREER
+    </div>
+
+
+    <a
+        href="jobs.html"
+        class="sidebar-link"
+    >
+        💼
+        <span>Jobs</span>
+    </a>
+
+
+    <a
+        href="internships.html"
+        class="sidebar-link"
+    >
+        🎓
+        <span>Internships</span>
+    </a>
+
+    <a
+        href="learning-roadmap.html"
+        class="sidebar-link"
+    >
+        📚
+        <span>Learning Roadmap</span>
+    </a>
+
+
+    <a
+        href="career-mentor.html"
+        class="sidebar-link"
+    >
+        🤖
+        <span>AI Career Mentor</span>
+    </a>
+
+
+    <a
+        href="profile.html"
+        class="sidebar-link"
+    >
+        👤
+        <span>My Profile</span>
+    </a>
+
+
+    <!-- BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+        <button
+            class="logout-sidebar"
+            onclick="logout()"
+        >
+            🚪
+            <span>Logout</span>
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- ==========================================
+     MAIN CONTENT
+========================================== -->
+
+<main class="dashboard-main">
+
+
+    <!-- TOP BAR -->
+
+    <header class="dashboard-header">
+
+        <div>
+
+            <p class="dashboard-small">
+                CareerMate Dashboard
+            </p>
+
+            <h1 id="welcomeText">
+                Welcome back 👋
+            </h1>
+
+        </div>
+
+
+        <div class="header-user">
+
+            <div class="header-avatar">
+                👤
+            </div>
+
+            <div>
+
+                <strong id="navUserName">
+                    User
+                </strong>
+
+                <small>
+                    Student
+                </small>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         QUICK ACTIONS
+    =========================================== -->
+
+    <section class="quick-actions">
+
+        <div class="quick-card">
+
+            <span>
+                📄
+            </span>
+
+            <div>
+
+                <strong>
+                    Resume
+                </strong>
+
+                <p>
+                    Upload or create your resume
+                </p>
+
+            </div>
+
+            <a href="resume-upload.html">
+                →
+            </a>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <span>
+                💼
+            </span>
+
+            <div>
+
+                <strong>
+                    Find Jobs
+                </strong>
+
+                <p>
+                    Explore suitable jobs
+                </p>
+
+            </div>
+
+            <a href="jobs.html">
+                →
+            </a>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <span>
+                🎓
+            </span>
+
+            <div>
+
+                <strong>
+                    Internships
+                </strong>
+
+                <p>
+                    Find internships
+                </p>
+
+            </div>
+
+            <a href="internships.html">
+                →
+            </a>
+
+        </div>
+
+
+        <div class="quick-card">
+
+            <span>
+                🤖
+            </span>
+
+            <div>
+
+                <strong>
+                    AI Mentor
+                </strong>
+
+                <p>
+                    Build your career roadmap
+                </p>
+
+            </div>
+
+            <a href="career-mentor.html">
+                →
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         PROFILE COMPLETION
+    ========================================== -->
+
+    <section class="dashboard-profile-card">
+
+        <div>
+
+            <span class="profile-badge">
+                🎯 Career Profile
+            </span>
+
+            <h2>
+                Complete your profile
+            </h2>
+
+            <p>
+                Add your education, skills and career goal
+                to get better job and internship recommendations.
+            </p>
+
+        </div>
+
+
+        <a
+            href="profile.html"
+            class="profile-btn"
+        >
+            Complete Profile →
+        </a>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         LATEST OPPORTUNITIES
+    ========================================== -->
+
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-header">
+
+            <div>
+
+                <h2>
+                    🔥 Latest Opportunities
+                </h2>
+
+                <p>
+                    Jobs and internships added to CareerMate
+                </p>
+
+            </div>
+
+
+            <a href="jobs.html">
+                Browse Jobs →
+            </a>
+
+        </div>
+
+
+        <div
+            class="dashboard-opportunity-grid"
+            id="dashboardOpportunities"
+        >
+
+            <div class="loading-card">
+                Loading opportunities...
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+<!-- ==========================================
+     SCRIPT
+========================================== -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

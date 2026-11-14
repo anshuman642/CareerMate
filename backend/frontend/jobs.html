@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs | CareerMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page opportunity-page">
+    <aside class="sidebar">
+        <div class="sidebar-logo">Career<span>Mate</span></div>
+        <div class="sidebar-user"><div class="user-avatar">👤</div><div><strong id="sidebarUserName">User</strong><small>Career Explorer</small></div></div>
+        <div class="sidebar-title">MAIN MENU</div>
+        <a href="home.html" class="sidebar-link">🏠 <span>Home</span></a>
+        <a href="dashboard.html" class="sidebar-link">📊 <span>Dashboard</span></a>
+        <div class="sidebar-title">CAREER</div>
+        <a href="jobs.html" class="sidebar-link active">💼 <span>Jobs</span></a>
+        <a href="internships.html" class="sidebar-link">🎓 <span>Internships</span></a>
+        <a href="career-mentor.html" class="sidebar-link">🤖 <span>AI Career Mentor</span></a>
+        <a href="profile.html" class="sidebar-link">👤 <span>My Profile</span></a>
+        <div class="sidebar-bottom"><button class="logout-sidebar" onclick="logout()">🚪 <span>Logout</span></button></div>
+    </aside>
+
+    <main class="dashboard-main">
+        <div class="opportunity-live-strip">
+            <span class="live-indicator" aria-hidden="true"></span>
+            <strong>Live Hiring Updates</strong>
+            <span id="opportunityLiveText">Loading the latest job opportunities...</span>
+        </div>
+        <header class="dashboard-header">
+            <div><p class="dashboard-small">CareerMate</p><h1>💼 Find Your Next Job</h1></div>
+            <div class="header-user"><div class="header-avatar">👤</div><div><strong id="navUserName">User</strong><small>Student</small></div></div>
+        </header>
+        <div class="opportunity-page-layout">
+            <div class="opportunity-feed">
+                <section class="jobs-search-card">
+                    <div class="jobs-search-box">
+                        <input type="search" id="jobSearch" placeholder="Search by role, company or skill..." oninput="filterJobs()">
+                        <select id="jobLocation" onchange="filterJobs()">
+                            <option value="">All Locations</option>
+                            <option value="Bengaluru">Bengaluru</option><option value="Gurgaon">Gurgaon</option>
+                            <option value="Noida">Noida</option><option value="Delhi">Delhi</option>
+                            <option value="Hyderabad">Hyderabad</option><option value="Pune">Pune</option>
+                            <option value="Mumbai">Mumbai</option><option value="Remote">Remote</option>
+                        </select>
+                        <select id="jobPassoutYear" onchange="filterJobs()" aria-label="Filter jobs by passout year">
+                            <option value="">All passout years</option>
+                            <option value="2025">2025 passout</option>
+                            <option value="2026">2026 passout</option>
+                            <option value="2027">2027 passout</option>
+                        </select>
+                    </div>
+                    <p class="passout-filter-note">Unspecified batches remain visible for each year filter; verify eligibility on the original listing. Check location and requirements on the original listing before applying.</p>
+                    <details class="external-search">
+                        <summary>Search more jobs on trusted platforms</summary>
+                        <div class="external-search-content">
+                            <div class="external-search-controls">
+                                <input type="search" id="externalJobQuery" placeholder="Role or keyword">
+                                <input type="text" id="externalJobLocation" placeholder="Location">
+                                <button type="button" onclick="searchExternalOpportunities('job')">Search Platforms</button>
+                            </div>
+                            <div class="platform-links" aria-label="External job platforms">
+                                <button type="button" onclick="openPlatformSearch('linkedin', 'job')">LinkedIn</button>
+                                <button type="button" onclick="openPlatformSearch('naukri', 'job')">Naukri</button>
+                                <button type="button" onclick="openPlatformSearch('internshala', 'job')">Internshala</button>
+                                <button type="button" onclick="openPlatformSearch('indeed', 'job')">Indeed</button>
+                            </div>
+                        </div>
+                    </details>
+                </section>
+                <details class="user-opportunity-panel">
+                    <summary>Share a job opening</summary>
+                    <p class="user-opportunity-intro">Help other job seekers by sharing a real opening and its official application link. Shared listings appear publicly right away; readers should verify details on the company site.</p>
+                    <form class="user-opportunity-form" data-opportunity-type="job">
+                        <div class="user-opportunity-fields">
+                            <label>Company name
+                                <input name="company" type="text" maxlength="150" required>
+                            </label>
+                            <label>Job title
+                                <input name="role" type="text" maxlength="150" required>
+                            </label>
+                            <label>Location
+                                <input name="location" type="text" maxlength="150" placeholder="City or Remote" required>
+                            </label>
+                            <label>Application link
+                                <input name="apply_url" type="url" placeholder="https://company.com/careers/job" required>
+                            </label>
+                            <label>Eligible graduation years
+                                <input name="passing_year" type="text" placeholder="2026, 2027 or Freshers">
+                            </label>
+                            <label>Skills (comma-separated)
+                                <input name="skills" type="text" placeholder="Python, SQL, communication">
+                            </label>
+                            <label class="user-opportunity-wide">Job details
+                                <textarea name="description" rows="4" minlength="20" maxlength="4000" required placeholder="Describe the role, requirements, or any useful details."></textarea>
+                            </label>
+                        </div>
+                        <button class="user-opportunity-submit" type="submit">Share job</button>
+                        <p class="user-opportunity-status" role="status" aria-live="polite"></p>
+                        <p class="user-opportunity-login" hidden>Please <a href="login.html">log in</a> to share a listing.</p>
+                    </form>
+                </details>
+                <section class="candidate-match-summary" id="opportunityMatchSummary" aria-live="polite">
+                    <div>
+                        <strong>Personalized matches</strong>
+                        <p id="opportunityMatchMessage">Loading your profile and resume skills...</p>
+                    </div>
+                    <div class="candidate-match-links">
+                        <a href="profile.html">Edit profile</a>
+                        <a href="resume-upload.html">Analyze resume</a>
+                    </div>
+                </section>
+                <div class="jobs-heading"><div><h2>Latest Jobs</h2><p id="jobsResultText">Loading jobs...</p></div></div>
+                <section class="dashboard-opportunity-grid" id="allJobsContainer"><div class="loading-card">Loading jobs...</div></section>
+            </div>
+            <aside class="opportunity-page-aside">
+                <section class="opportunity-aside-card">
+                    <div class="opportunity-aside-heading"><span aria-hidden="true">⌘</span><h2>Popular roles & skills</h2></div>
+                    <p class="opportunity-aside-hint">Choose a topic to filter current openings.</p>
+                    <button class="opportunity-topic" type="button" onclick="setOpportunitySearch('job', 'software engineer')"><span>Software Engineer</span><small>Role</small></button>
+                    <button class="opportunity-topic" type="button" onclick="setOpportunitySearch('job', 'python')"><span>Python &amp; AI / ML</span><small>Skill</small></button>
+                    <button class="opportunity-topic" type="button" onclick="setOpportunitySearch('job', 'java')"><span>Java Development</span><small>Skill</small></button>
+                    <button class="opportunity-topic" type="button" onclick="setOpportunitySearch('job', 'cloud')"><span>AWS &amp; Cloud</span><small>Trending</small></button>
+                    <button class="opportunity-topic" type="button" onclick="setOpportunitySearch('job', 'data analyst')"><span>Data Analytics</span><small>Role</small></button>
+                    <button class="opportunity-topic" type="button" onclick="setOpportunitySearch('job', 'QA')"><span>QA &amp; Testing</span><small>Skill</small></button>
+                </section>
+                <section class="opportunity-aside-card opportunity-checklist-card">
+                    <div class="opportunity-aside-heading"><span aria-hidden="true">✦</span><h2>Make your match stronger</h2></div>
+                    <p>Complete your profile and add resume skills to get personalized match scores and useful skill-gap hints.</p>
+                    <a href="profile.html">Complete profile <span aria-hidden="true">→</span></a>
+                    <a href="resume-upload.html">Analyze resume <span aria-hidden="true">→</span></a>
+                </section>
+            </aside>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

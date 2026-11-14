@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free programming, database, and interview preparation learning paths with documentation and YouTube resources.">
+    <title>Learning Roadmap | CareerMate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page learning-page">
+    <aside class="sidebar">
+        <div class="sidebar-logo">Career<span>Mate</span></div>
+        <div class="sidebar-user">
+            <div class="user-avatar">👤</div>
+            <div><strong id="sidebarUserName">User</strong><small>Career Explorer</small></div>
+        </div>
+        <div class="sidebar-title">MAIN MENU</div>
+        <a href="home.html" class="sidebar-link">🏠 <span>Home</span></a>
+        <a href="dashboard.html" class="sidebar-link">📊 <span>Dashboard</span></a>
+        <div class="sidebar-title">CAREER</div>
+        <a href="jobs.html" class="sidebar-link">💼 <span>Jobs</span></a>
+        <a href="internships.html" class="sidebar-link">🎓 <span>Internships</span></a>
+        <a href="learning-roadmap.html" class="sidebar-link active" aria-current="page">📚 <span>Learning Roadmap</span></a>
+        <a href="career-mentor.html" class="sidebar-link">🤖 <span>AI Career Mentor</span></a>
+        <a href="profile.html" class="sidebar-link">👤 <span>My Profile</span></a>
+        <div class="sidebar-bottom">
+            <button class="logout-sidebar" onclick="logout()">🚪 <span>Logout</span></button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main learning-main">
+        <header class="dashboard-header learning-header">
+            <div>
+                <p class="dashboard-small">LEARN · PRACTICE · GET HIRED</p>
+                <h1>Your Learning Roadmap</h1>
+                <p class="learning-intro">Free, structured paths for web development, programming, databases, and placement interviews. Learn a topic, practice it, and track your progress.</p>
+            </div>
+            <a class="learning-mentor-link" href="career-mentor.html">Ask AI Mentor <span aria-hidden="true">→</span></a>
+        </header>
+
+        <section class="learning-progress-panel" aria-label="Learning progress">
+            <div class="learning-progress-copy">
+                <div>
+                    <span class="learning-overline">YOUR PROGRESS</span>
+                    <strong id="learningProgressText">0 of 0 topics completed</strong>
+                </div>
+                <button id="resetLearningProgress" class="learning-reset" type="button">Reset progress</button>
+            </div>
+            <div class="learning-progress-track" role="progressbar" aria-label="Learning completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learningProgressBar">
+                <span id="learningProgressFill"></span>
+            </div>
+            <p id="learningProgressStatus" class="learning-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="learning-controls" aria-label="Find a learning path">
+            <label class="learning-search">
+                <span aria-hidden="true">⌕</span>
+                <span class="visually-hidden">Search learning topics</span>
+                <input id="learningSearch" type="search" placeholder="Search HTML, React, SQL, DSA, interview..." autocomplete="off">
+            </label>
+            <div class="learning-filters" role="group" aria-label="Filter learning paths">
+                <button type="button" class="learning-filter active" data-filter="all" aria-pressed="true">All paths</button>
+                <button type="button" class="learning-filter" data-filter="frontend" aria-pressed="false">Frontend</button>
+                <button type="button" class="learning-filter" data-filter="backend" aria-pressed="false">Backend</button>
+                <button type="button" class="learning-filter" data-filter="programming" aria-pressed="false">Programming</button>
+                <button type="button" class="learning-filter" data-filter="data" aria-pressed="false">Database</button>
+                <button type="button" class="learning-filter" data-filter="interview" aria-pressed="false">Interview prep</button>
+            </div>
+        </section>
+
+        <section id="learningTracks" class="learning-track-grid" aria-live="polite"></section>
+
+        <section class="learning-interview-plan">
+            <div class="learning-plan-heading">
+                <span class="learning-plan-icon" aria-hidden="true">🎯</span>
+                <div>
+                    <p class="learning-overline">PLACEMENT PREP</p>
+                    <h2>A practical interview routine</h2>
+                    <p>Repeat this weekly alongside your chosen learning path.</p>
+                </div>
+            </div>
+            <div class="learning-week-grid">
+                <article><span>01</span><h3>Core concepts</h3><p>Revise one language, OOP, DBMS, operating systems, and networking. Explain each concept in your own words.</p></article>
+                <article><span>02</span><h3>Problem solving</h3><p>Solve 2–3 DSA questions: arrays, strings, hash maps, stacks, queues, trees, and binary search. Explain complexity.</p></article>
+                <article><span>03</span><h3>Projects</h3><p>Build and polish one project. Practice its architecture, your contribution, trade-offs, testing, and improvements.</p></article>
+                <article><span>04</span><h3>Mock interview</h3><p>Practice a 60-second introduction, project walkthrough, behavioral STAR answers, and questions for the interviewer.</p></article>
+            </div>
+            <p class="learning-disclaimer">Resources link to official documentation and YouTube search results. Check the video creator and publication date; free courses and platform availability can change.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="learning.js"></script>
+</body>
+</html>
