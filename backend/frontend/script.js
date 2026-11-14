@@ -2,9 +2,9 @@
 // CAREERMATE FRONTEND SCRIPT
 // ==========================================
 
-const API_HOST = window.location.hostname || "127.0.0.1";
-const API_URL = `http://${API_HOST}:8000`;
-const AI_MENTOR_API_URL = `http://${API_HOST}:8000`;
+
+const API_URL = "https://careermate-f20e.onrender.com";
+const AI_MENTOR_API_URL = "https://careermate-f20e.onrender.com";
 const CANDIDATE_PROFILE_KEY = "careermate_candidate_profile";
 const RESUME_SKILLS_KEY = "careermate_resume_skills";
 const MATCH_SKILL_CATALOG = [
