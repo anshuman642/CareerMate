@@ -1,0 +1,114 @@
+{
+  "documents": [
+    {
+      "id": "resume_impact",
+      "title": "Writing achievement-focused resume bullets",
+      "content": "Strong resume bullets begin with an action verb and describe the task, method, and measurable result. Quantify impact with numbers such as time saved, users reached, or error reduction when those figures are accurate. Use the STAR structure (situation, task, action, result) to turn responsibilities into evidence of contribution."
+    },
+    {
+      "id": "resume_ats",
+      "title": "Making a resume readable by applicant tracking systems",
+      "content": "Applicant tracking systems (ATS) parse resumes for role-relevant skills and terms. Use a simple layout, standard section headings, selectable text, and keywords that truthfully match the job description. Avoid keyword stuffing, images containing text, and complex tables; tailor each resume to the role."
+    },
+    {
+      "id": "interview_behavioral",
+      "title": "Preparing answers for behavioral interviews",
+      "content": "For behavioral interview questions about teamwork, conflict, leadership, or mistakes, structure a concise example with STAR: situation, task, action, and result. Focus on your specific contribution, be honest about lessons learned, and prepare several examples that can adapt to different competencies."
+    },
+    {
+      "id": "interview_technical",
+      "title": "Approaching technical interview problems",
+      "content": "In a technical interview, clarify requirements and constraints before coding. Explain a straightforward approach, discuss time and space complexity, then improve it if needed. Test edge cases aloud, communicate trade-offs, and ask clarifying questions rather than silently guessing."
+    },
+    {
+      "id": "internship_search",
+      "title": "Planning an internship search",
+      "content": "Start an internship search by choosing target roles and a manageable weekly application goal. Track company, role, application date, contact, and follow-up in a spreadsheet. Tailor your resume to each posting, check eligibility and deadlines on the employer's official site, and include relevant coursework or projects when experience is limited."
+    },
+    {
+      "id": "portfolio_projects",
+      "title": "Building a portfolio with practical projects",
+      "content": "A useful portfolio project solves a clear problem and demonstrates skills required for the roles you want. Keep the scope small enough to finish; document setup, decisions, limitations, and results in a readable README. Add tests or a live demo where appropriate, and explain your own contribution to collaborative work."
+    },
+    {
+      "id": "networking",
+      "title": "Networking with a concise outreach message",
+      "content": "Professional networking works best as a genuine two-way conversation. Write a short personalized message explaining why you contacted the person, mention a specific shared interest or piece of their work, and ask one focused question or a brief informational chat. Do not demand a referral or send repeated messages when there is no reply."
+    },
+    {
+      "id": "skill_learning_plan",
+      "title": "Creating a focused skill-learning plan",
+      "content": "Choose a target role, compare several current job descriptions, and identify recurring skills you do not yet have. Prioritize a small number of foundational skills, study them through a structured course or documentation, and reinforce learning with projects and practice. Review progress weekly and adjust the plan based on evidence, not hype."
+    },
+    {
+      "id": "salary_research",
+      "title": "Researching compensation before an offer discussion",
+      "content": "Before discussing compensation, research a range for the role, location, experience level, and industry using multiple reputable sources. Consider total compensation and benefits, not salary alone. Communicate a reasoned range, ask clarifying questions, and avoid treating online estimates as a guaranteed offer."
+    },
+    {
+      "id": "career_change",
+      "title": "Transitioning into a new career field",
+      "content": "When changing career fields, map transferable skills from previous work to the requirements of target roles. Identify only the most important gaps, build relevant evidence through a focused project, course, or volunteer assignment, and revise your resume to show outcomes in the new context. Use informational conversations to validate assumptions about the transition."
+    },
+    {
+      "id": "application_followup",
+      "title": "Following up after a job application or interview",
+      "content": "After an interview, send a brief thank-you message within a day, referring to a specific discussion and reiterating your interest. If a stated decision date passes, send one polite follow-up asking about the timeline. Keep applying elsewhere and do not assume silence means either rejection or an offer."
+    },
+    {
+      "id": "career_goals",
+      "title": "Setting realistic early-career goals",
+      "content": "Turn a broad career goal into short, reviewable milestones: explore a role, practice a skill, complete a project, and seek feedback. Match milestones to available time and current responsibilities. Revisit them regularly, celebrate progress, and change direction when new evidence shows a better fit."
+    }
+  ],
+  "queries": [
+    {
+      "question": "How can I rewrite my resume bullets to show measurable impact?",
+      "relevant_doc_ids": ["resume_impact"]
+    },
+    {
+      "question": "How do I make my resume ATS friendly without stuffing keywords?",
+      "relevant_doc_ids": ["resume_ats"]
+    },
+    {
+      "question": "What is a good structure for answering behavioral interview questions?",
+      "relevant_doc_ids": ["interview_behavioral"]
+    },
+    {
+      "question": "How should I approach coding problems in a technical interview?",
+      "relevant_doc_ids": ["interview_technical"]
+    },
+    {
+      "question": "How can I organize my internship applications and follow up on deadlines?",
+      "relevant_doc_ids": ["internship_search", "application_followup"]
+    },
+    {
+      "question": "What makes a strong portfolio project for an entry-level developer?",
+      "relevant_doc_ids": ["portfolio_projects"]
+    },
+    {
+      "question": "How do I message an alumnus for career advice without immediately asking for a referral?",
+      "relevant_doc_ids": ["networking"]
+    },
+    {
+      "question": "How do I decide which technical skills to learn for my target role?",
+      "relevant_doc_ids": ["skill_learning_plan"]
+    },
+    {
+      "question": "How should I research a reasonable salary range before negotiating a job offer?",
+      "relevant_doc_ids": ["salary_research"]
+    },
+    {
+      "question": "How can I move into a different career field and show transferable skills?",
+      "relevant_doc_ids": ["career_change"]
+    },
+    {
+      "question": "What should I say when following up after an interview if the decision date passed?",
+      "relevant_doc_ids": ["application_followup"]
+    },
+    {
+      "question": "How can I break a vague career goal into practical weekly milestones?",
+      "relevant_doc_ids": ["career_goals", "skill_learning_plan"]
+    }
+  ]
+}

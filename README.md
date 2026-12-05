@@ -227,6 +227,70 @@ Then open:
 http://127.0.0.1:3000
 ```
 
+## 🔎 Retrieval evaluation (offline baseline)
+
+The current AI Mentor sends the question, optional profile, and recent history
+to Gemini; it does not retrieve career documents or add retrieved context to the
+prompt. The evaluation below is therefore an offline keyword-overlap baseline,
+not a measurement of the live AI Mentor or a vector-search/RAG system. It uses a
+small career-guidance corpus and labeled questions in
+`backend/evaluation_dataset.json`, and makes no external API calls.
+
+Run from the repository root:
+
+```powershell
+python backend\rag_evaluation.py
+```
+
+By default, the script retrieves five documents per question. Choose another
+cutoff or dataset with:
+
+```powershell
+python backend\rag_evaluation.py --k 3
+python backend\rag_evaluation.py --dataset path\to\dataset.json
+```
+
+Each question logs its expected document IDs and the ranked results, including
+score, relevance label, and a short source excerpt. The final summary reports
+macro-averaged **Precision@K** (relevant retrieved documents divided by K),
+**Recall@K** (relevant retrieved documents divided by the number of expected
+relevant documents), and **MRR** (mean reciprocal rank of the first relevant
+document; zero when none is retrieved). The keyword scorer is intended as a
+simple baseline; its scores are not probabilities, and results depend on the
+small hand-labeled dataset. `evaluate_retrieval` accepts a custom retriever
+callable for future integration with a real retrieval implementation.
+
+Run the evaluation tests from the repository root:
+
+```powershell
+cd backend
+python -m unittest discover -s tests -p "test_rag_evaluation.py" -v
+```
+
+## 🧪 AI Mentor quality checks
+
+The regular mentor prompt tests run offline and do not call Gemini:
+
+```powershell
+cd backend
+python -m unittest discover -s tests -p "test_app.py" -v
+```
+
+An optional quality smoke test sends five representative career, coding,
+Hinglish, profile-aware, and uncertainty questions to the configured Gemini
+model. It is skipped unless explicitly enabled, requires `GEMINI_API_KEY` in
+`backend/.env`, and uses real API requests that may incur cost. Model wording can
+vary, so these checks assert only a few core response signals; review the
+responses manually for correctness and usefulness.
+
+Run it from PowerShell with:
+
+```powershell
+cd backend
+$env:RUN_GEMINI_QUALITY_TESTS = "1"
+python -m unittest discover -s tests -p "test_app.py" -v
+```
+
 ## 🔐 Security
 
 CareerMate uses authentication and protected API endpoints for user-specific functionality.
